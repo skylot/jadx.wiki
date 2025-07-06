@@ -15,7 +15,7 @@ Complete code for simple plugin can be found here: https://github.com/jadx-decom
 
 To be able to use jadx API you need to add `jadx-core` dependency:
 ```kotlin
-compileOnly("io.github.skylot:jadx-core:1.5.1")
+compileOnly("io.github.skylot:jadx-core:1.5.2")
 ```
 It is suggested to add it as a `compile` dependency to reduce plugin size,
 because at runtime `jadx-core` will be used from jadx classpath
