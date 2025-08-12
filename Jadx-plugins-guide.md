@@ -71,6 +71,20 @@ For example, for jadx-core library with version `1.5.2-SNAPSHOT` use `"1.5.3, r2
 > It is possible to release plugin for unstable version and during plugin install jadx will search compatible plugin version in latest plugin releases (now limited to 5 latest releases)
 
 
+### Plugins API
+
+Root of public plugins API is a [JadxPluginContext](https://github.com/skylot/jadx/blob/master/jadx-core/src/main/java/jadx/api/plugins/JadxPluginContext.java)
+interface which available in plugin `init` method.
+
+Useful method:
+- `addPass` - jadx pass is a common way to insert custom logic into decompilation pipeline
+- `registerOptions` - allows plugin to add custom options, such options will be available from jadx-cli and jadx-gui
+- `getGuiContext` - if plugin used inside jadx-gui this method will return [JadxGuiContext](https://github.com/skylot/jadx/blob/master/jadx-core/src/main/java/jadx/api/plugins/gui/JadxGuiContext.java) to customize UI.
+> [!WARNING]
+> Make sure to check if `getGuiContext` returns not null before use, because it **will be null** in `jadx-cli` and in `jadx-gui` to collect plugin options for preferences 
+
+
+
 ### Test and install
 
 After packing the plugin into jar, you can install it in jadx like this:
@@ -102,17 +116,4 @@ Here `<version>` will be used as a version of plugin and shown in UI, version fo
 Full example: `jadx-example-plugin-0.1.1.jar`
 
 Before sharing result `locationId` make sure to check if jadx can correctly install plugin using methods mentioned above. 
-
-
-### Plugins API
-
-Root of public plugins API is a [JadxPluginContext](https://github.com/skylot/jadx/blob/master/jadx-core/src/main/java/jadx/api/plugins/JadxPluginContext.java)
-interface which available in plugin `init` method.
-
-Useful method:
-- `addPass` - jadx pass is a common way to insert custom logic into decompilation pipeline
-- `registerOptions` - allows plugin to add custom options, such options will be available from jadx-cli and jadx-gui
-- `getGuiContext` - if plugin used inside jadx-gui this method will return [JadxGuiContext](https://github.com/skylot/jadx/blob/master/jadx-core/src/main/java/jadx/api/plugins/gui/JadxGuiContext.java) to customize UI.
-> [!WARNING]
-> Make sure to check if `getGuiContext` returns not null before use, because it **will be null** in `jadx-cli` and in `jadx-gui` to collect plugin options for preferences 
 
