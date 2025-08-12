@@ -38,7 +38,7 @@ public class JadxExamplePlugin implements JadxPlugin {
 				.name("Jadx example plugin")
 				.description("Add jadx watermark comment to every class")
 				.homepage("https://github.com/jadx-decompiler/jadx-example-plugin")
-				.requiredJadxVersion("1.5.1, r2333")
+				.requiredJadxVersion("1.5.2, r2472")
 				.build();
 	}
 
@@ -50,6 +50,25 @@ public class JadxExamplePlugin implements JadxPlugin {
 ```
 Next, to be able to auto discover plugin, you need to add `resources/META-INF/services/jadx.api.plugins.JadxPlugin` file
 with full name of your plugin class
+
+### Required Jadx version
+
+To prevent runtime exceptions because of using Jadx APIs added in new versions, it is suggested to set a `requiredJadxVersion` property in plugin info.  
+Format of version string: `<target jadx release version>, r<revision number>`
+1. `<target jadx release version>` - 3 number version like `1.5.2`
+1. `<revision number>` - revision number for jadx unstable builds (see below how to set it)
+
+If plugin compiled with stable `jadx-core` library, use follow string according to jadx library version:
+| `jadx-core` version | `requiredJadxVersion` string |
+|---|---|
+|1.5.2|`"1.5.2, r2472"`|
+|1.5.1|`"1.5.1, r2333"`|
+
+If plugin compiled with snapshot (unstable) version, set release version to `snapshot version` + `0.0.1` and revision number to latest unstable build version from [here](https://nightly.link/skylot/jadx/workflows/build-artifacts/master) or get it from git: `git rev-list --count HEAD`.  
+For example, for jadx-core library with version `1.5.2-SNAPSHOT` use `"1.5.3, r2472"`
+
+> [!NOTE]
+> It is possible to release plugin for unstable version and during plugin install jadx will search compatible plugin version in latest plugin releases (now limited to 5 latest releases)
 
 
 ### Test and install
