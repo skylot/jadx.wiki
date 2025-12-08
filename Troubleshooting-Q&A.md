@@ -1,7 +1,7 @@
 ## Table of content
 - [Decompilation issues](#decompilation-issues)
 - [Out of memory problems](#out-of-memory-problems)
-- [Others](#others)
+- [Jadx-gui issue](#jadx-gui-issues)
 
 ***
 
@@ -90,9 +90,12 @@ Example:
 
 ***
 
-# Others
+# Jadx-gui issues
 
-- High CPU usage of jadx-gui in background on macOS (possible issue in JVM check issues [#1000](https://github.com/skylot/jadx/issues/1000) and [#1413](https://github.com/skylot/jadx/issues/1413)):  
+- On Linux HiDPI systems, jadx may not scale correctly.
+   * As a workaround, start jadx with the environment variable `GDK_SCALE=2`.
+
+- High CPU usage in background on macOS (possible issue in JVM check issues [#1000](https://github.com/skylot/jadx/issues/1000) and [#1413](https://github.com/skylot/jadx/issues/1413)):  
    * Disable memory usage bar: `View`->`Show memory usage bar` 
    * Update JRE to the latest version
 
