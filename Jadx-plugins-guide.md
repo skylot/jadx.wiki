@@ -15,7 +15,7 @@ Complete code for simple plugin can be found here: https://github.com/jadx-decom
 
 To be able to use jadx API you need to add `jadx-core` dependency:
 ```kotlin
-compileOnly("io.github.skylot:jadx-core:1.5.2")
+compileOnly("io.github.skylot:jadx-core:1.5.3")
 ```
 It is suggested to add it as a `compile` dependency to reduce plugin size,
 because at runtime `jadx-core` will be used from jadx classpath
@@ -38,7 +38,7 @@ public class JadxExamplePlugin implements JadxPlugin {
 				.name("Jadx example plugin")
 				.description("Add jadx watermark comment to every class")
 				.homepage("https://github.com/jadx-decompiler/jadx-example-plugin")
-				.requiredJadxVersion("1.5.2, r2472")
+				.requiredJadxVersion("1.5.3, r2504")
 				.build();
 	}
 
@@ -61,14 +61,15 @@ Format of version string: `<target jadx release version>, r<revision number>`
 If plugin compiled with stable `jadx-core` library, use follow string according to jadx library version:
 | `jadx-core` version | `requiredJadxVersion` string |
 |---|---|
+|1.5.3|`"1.5.3, r2504"`|
 |1.5.2|`"1.5.2, r2472"`|
 |1.5.1|`"1.5.1, r2333"`|
 
 If plugin compiled with snapshot (unstable) version, set release version to `snapshot version` + `0.0.1` and revision number to latest unstable build version from [here](https://nightly.link/skylot/jadx/workflows/build-artifacts/master) or get it from git: `git rev-list --count HEAD`.  
-For example, for jadx-core library with version `1.5.2-SNAPSHOT` use `"1.5.3, r2472"`
+For example, for jadx-core library with version `1.5.2-SNAPSHOT` use `"1.5.3, r2475"`
 
 > [!NOTE]
-> It is possible to release plugin for unstable version and during plugin install jadx will search compatible plugin version in latest plugin releases (now limited to 5 latest releases)
+> It is possible to release plugin for unstable version and during plugin install jadx will search compatible plugin version in latest plugin releases (now limited to 10 latest releases)
 
 
 ### Plugins API
