@@ -2,6 +2,9 @@
 
 Jadx uses Kotlin to support scripting.
 
+> [!NOTE]
+> In latest jadx version script support moved into external plugin and bundled with jadx, check [this page](https://github.com/jadx-decompiler/jadx-script-kotlin) for installation details.
+
 Simple jadx script: `hello.jadx.kts`
 
 ```kotlin
@@ -45,7 +48,7 @@ jadx.gui.ifAvailable {
 
 ### Examples
 
-Check script examples in [`examples/scripts/`](https://github.com/skylot/jadx/tree/master/jadx-plugins/jadx-script/examples/scripts)
+Check script examples in [`examples/`](https://github.com/skylot/jadx/tree/master/jadx-plugins/jadx-script-kotlin/examples/)
 
 ### Script usage
 
@@ -63,15 +66,6 @@ jadx classes.dex hello.jadx.kts
 2. Script will appear in `Inputs/Scripts` section
 3. After script change, you can run it using `Run` button in script editor toolbar or reload whole project (`Reload` button in toolbar or `F5`).
    Also, you can enable `Live reload` option in `File` menu to reload a project automatically on script change
-
-### Script development
-
-Jadx-gui for now don't support code navigation and docs, so the best way for script editing
-is to open [jadx project](https://github.com/skylot/jadx/) in IntelliJ IDEA and write your script in `examples/scripts/` folder.
-Also, this allows debugging your scripts: for that you need to create run configuration for jadx-cli or jadx-gui,
-add breakpoints and next run it in debug mode (jadx-gui is preferred because of faster script reload).
-
-Script logs and compilation errors will appear in `Log viewer` (change filter mode for only script related logs)
 
 ### Execution time
 
@@ -96,7 +90,7 @@ For simplify usage of jadx API in scripts, wrapper methods were added and divide
 - `decompile` - run classes decompilation
 - `debug` - utility methods used to view/access internal information
 
-For more details, check the source code [here](https://github.com/skylot/jadx/blob/master/jadx-plugins/jadx-script/jadx-script-runtime/src/main/kotlin/jadx/plugins/script/runtime/ScriptRuntime.kt#L46).
+For more details, check the source code [here](https://github.com/skylot/jadx/blob/master/jadx-plugins/jadx-script-kotlin/src/main/kotlin/jadx/plugins/script/kotlin/runtime/ScriptRuntime.kt#L41).
 
 ### Internal info
 
