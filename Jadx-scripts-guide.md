@@ -48,7 +48,7 @@ jadx.gui.ifAvailable {
 
 ### Examples
 
-Check script examples in [`examples/`](https://github.com/skylot/jadx/tree/master/jadx-plugins/jadx-script-kotlin/examples/)
+Check script examples in [`examples`](https://github.com/jadx-decompiler/jadx-script-kotlin/tree/main/examples/)
 
 ### Script usage
 
