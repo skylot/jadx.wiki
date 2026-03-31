@@ -3,7 +3,7 @@
 Jadx uses Kotlin to support scripting.
 
 > [!NOTE]
-> In latest jadx version script support moved into external plugin and bundled with jadx, check [this page](https://github.com/jadx-decompiler/jadx-script-kotlin) for installation details.
+> In latest jadx version script support moved into external plugin and not bundled with jadx, check [this page](https://github.com/jadx-decompiler/jadx-script-kotlin) for installation details.
 
 Simple jadx script: `hello.jadx.kts`
 
