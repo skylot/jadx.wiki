@@ -15,7 +15,7 @@ Complete code for simple plugin can be found here: https://github.com/jadx-decom
 
 To be able to use jadx API you need to add `jadx-core` dependency:
 ```kotlin
-compileOnly("io.github.skylot:jadx-core:1.5.3")
+compileOnly("io.github.skylot:jadx-core:1.5.6")
 ```
 It is suggested to add it as a `compile` dependency to reduce plugin size,
 because at runtime `jadx-core` will be used from jadx classpath
@@ -38,7 +38,7 @@ public class JadxExamplePlugin implements JadxPlugin {
 				.name("Jadx example plugin")
 				.description("Add jadx watermark comment to every class")
 				.homepage("https://github.com/jadx-decompiler/jadx-example-plugin")
-				.requiredJadxVersion("1.5.3, r2504")
+				.requiredJadxVersion("1.5.6, r2678")
 				.build();
 	}
 
@@ -61,6 +61,9 @@ Format of version string: `<target jadx release version>, r<revision number>`
 If plugin compiled with stable `jadx-core` library, use follow string according to jadx library version:
 | `jadx-core` version | `requiredJadxVersion` string |
 |---|---|
+|1.5.6|`"1.5.6, r2678"`|
+|1.5.5|`"1.5.5, r2604"`|
+|1.5.4|`"1.5.4, r2598"`|
 |1.5.3|`"1.5.3, r2504"`|
 |1.5.2|`"1.5.2, r2472"`|
 |1.5.1|`"1.5.1, r2333"`|
