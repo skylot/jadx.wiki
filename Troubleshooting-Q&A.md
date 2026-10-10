@@ -97,9 +97,9 @@ Example:
 
 - High CPU usage in background on macOS (possible issue in JVM check issues [#1000](https://github.com/skylot/jadx/issues/1000) and [#1413](https://github.com/skylot/jadx/issues/1413)):  
    * Disable memory usage bar: `View`->`Show memory usage bar` 
-   * Update JRE to the latest version
+   * Update JDK to the latest version
 
 - Rendering issues in `jadx-gui`:
    * Try the latest java version:
      * Use release bundle with included JRE: `jadx-gui-***-with-jre-win.zip`
-     * Or download latest JRE from [oracle.com](https://www.oracle.com/java/technologies/downloads/#jdk17-windows=)
+     * Or download latest JDK from [oracle.com](https://www.oracle.com/java/technologies/downloads/#jdk25-windows)
